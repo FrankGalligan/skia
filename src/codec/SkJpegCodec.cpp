@@ -8,6 +8,7 @@
 #include "src/codec/SkJpegCodec.h"
 
 #include "include/codec/SkCodec.h"
+#include "include/codec/SkCodecAnimation.h"
 #include "include/codec/SkJpegDecoder.h"
 #include "include/core/SkAlphaType.h"
 #include "include/core/SkColorType.h"
@@ -1012,6 +1013,23 @@ bool SkJpegCodec::onGetGainmapInfo(SkGainmapInfo* info,
     }
 #endif // SK_CODEC_DECODES_JPEG_GAINMAPS
     return false;
+}
+
+bool SkJpegCodec::onGetFrameInfo(int index, FrameInfo* info) const {
+    if (index != 0) {
+        return false;
+    }
+    if (info) {
+        info->fRequiredFrame = SkCodec::kNoFrame;
+        info->fDuration = 0;
+        info->fFullyReceived = false;
+        info->fAlphaType = this->getInfo().alphaType();
+        info->fHasAlphaWithinBounds = info->fAlphaType != kOpaque_SkAlphaType;
+        info->fDisposalMethod = SkCodecAnimation::DisposalMethod::kKeep;
+        info->fBlend = SkCodecAnimation::Blend::kSrc;
+        info->fFrameRect = SkIRect::MakeSize(this->dimensions());
+    }
+    return true;
 }
 
 namespace SkJpegDecoder {

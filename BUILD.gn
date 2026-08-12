@@ -1559,23 +1559,23 @@ if (skia_use_fontations || skia_use_rust_png_decode ||
   }
 
   if (skia_use_rust_jpeg_decode || skia_use_rust_jpeg_encode) {
-    _rust_targets += [ "//experimental/rust_jpeg/ffi:ffi_rs" ]
+    _rust_targets += [ "//rust/jpeg_rust:ffi_rs" ]
     _rust_sources += [
-      "experimental/rust_jpeg/ffi/BUILD.bazel",
-      "experimental/rust_jpeg/ffi/FFI.rs",
+      "rust/jpeg_rust/BUILD.bazel",
+      "rust/jpeg_rust/FFI.rs",
     ]
     _rust_outputs += [
       "$root_out_dir/librust_jpeg_ffi_rs.a",
-      "$root_out_dir/experimental/rust_jpeg/ffi/FFI.rs.h",
-      "$root_out_dir/experimental/rust_jpeg/ffi/FFI.rs.cc",
+      "$root_out_dir/rust/jpeg_rust/FFI.rs.h",
+      "$root_out_dir/rust/jpeg_rust/FFI.rs.cc",
     ]
     _rust_output_mappings += [
-      rebase_path("//bazel-bin/experimental/rust_jpeg/ffi/libffi_rs.a",
+      rebase_path("//bazel-bin/rust/jpeg_rust/libffi_rs.a",
                   root_build_dir) + "=librust_jpeg_ffi_rs.a",
-      rebase_path("//bazel-bin/experimental/rust_jpeg/ffi/FFI.rs.h",
-                  root_build_dir) + "=experimental/rust_jpeg/ffi/FFI.rs.h",
-      rebase_path("//bazel-bin/experimental/rust_jpeg/ffi/FFI.rs.cc",
-                  root_build_dir) + "=experimental/rust_jpeg/ffi/FFI.rs.cc",
+      rebase_path("//bazel-bin/rust/jpeg_rust/FFI.rs.h",
+                  root_build_dir) + "=rust/jpeg_rust/FFI.rs.h",
+      rebase_path("//bazel-bin/rust/jpeg_rust/FFI.rs.cc",
+                  root_build_dir) + "=rust/jpeg_rust/FFI.rs.cc",
     ]
   }
 
@@ -1912,8 +1912,8 @@ if (skia_use_rust_jpeg_decode || skia_use_rust_jpeg_encode) {
   }
   skia_source_set("rust_jpeg_cxx_bridge") {
     deps = [ ":rust_all_ffi_bazel_build" ]
-    public = [ "${root_out_dir}/experimental/rust_jpeg/ffi/FFI.rs.h" ]
-    sources = [ "${root_out_dir}/experimental/rust_jpeg/ffi/FFI.rs.cc" ]
+    public = [ "${root_out_dir}/rust/jpeg_rust/FFI.rs.h" ]
+    sources = [ "${root_out_dir}/rust/jpeg_rust/FFI.rs.cc" ]
     public_configs = [ ":rust_jpeg_cxx_bridge_public_config" ]
     configs = [ ":rust_jpeg_cxx_bridge_private_config" ]
   }

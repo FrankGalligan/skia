@@ -77,6 +77,7 @@ protected:
     bool onGetGainmapCodec(SkGainmapInfo* info, std::unique_ptr<SkCodec>* gainmapCodec) override;
     bool onGetGainmapInfo(SkGainmapInfo* info,
                           std::unique_ptr<SkStream>* gainmapImageStream) override;
+    bool onGetFrameInfo(int, FrameInfo*) const override;
 
 private:
     /*
