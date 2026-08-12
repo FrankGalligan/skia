@@ -426,7 +426,9 @@ SkJpegMetadataDecoderImpl::SkJpegMetadataDecoderImpl(sk_sp<const SkData> data) {
     }
     for (const auto& segment : scan.getSegments()) {
         // Save the APP1 and APP2 parameters (which includes Exif, XMP, ICC, and MPF).
-        if (segment.marker != kJpegMarkerAPP0 + 1 && segment.marker != kJpegMarkerAPP0 + 2) {
+        if (segment.marker != kJpegMarkerAPP0 + 1 &&
+            segment.marker != kJpegMarkerAPP0 + 2 &&
+            segment.marker != kJumbfMarker) {
             continue;
         }
         auto parameters = SkJpegSegmentScanner::GetParameters(data.get(), segment);
