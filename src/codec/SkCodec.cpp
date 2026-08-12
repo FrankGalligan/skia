@@ -55,7 +55,7 @@
 #endif
 
 #if defined(SK_CODEC_DECODES_JPEG_WITH_RUST)
-#include "experimental/rust_jpeg/decoder/SkJpegRustDecoder.h"
+#include "include/codec/SkJpegRustDecoder.h"
 #elif defined(SK_CODEC_DECODES_JPEG)
 #include "include/codec/SkJpegDecoder.h"
 #endif
